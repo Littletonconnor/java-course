@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>version-conflict-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>app</artifactId>
+
+    <!-- STRATEGY B: Use dependencyManagement to pin a version -->
+    <!-- TODO: Uncomment and fill in to force commons-lang3 version 3.14.0 -->
+    <!-- <dependencyManagement> -->
+    <!--     <dependencies> -->
+    <!--         <dependency> -->
+    <!--             <groupId>org.apache.commons</groupId> -->
+    <!--             <artifactId>commons-lang3</artifactId> -->
+    <!--             <version>3.14.0</version> -->
+    <!--         </dependency> -->
+    <!--     </dependencies> -->
+    <!-- </dependencyManagement> -->
+
+    <dependencies>
+        <!-- Both of these bring in different versions of commons-lang3 transitively -->
+        <!-- Run 'mvn dependency:tree' to see which version wins -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>library-old</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>library-new</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- STRATEGY A: Add a direct dependency to force a specific version -->
+        <!-- TODO: Uncomment to force commons-lang3 version 3.14.0 -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.commons</groupId> -->
+        <!--     <artifactId>commons-lang3</artifactId> -->
+        <!--     <version>3.14.0</version> -->
+        <!-- </dependency> -->
+    </dependencies>
+</project>
